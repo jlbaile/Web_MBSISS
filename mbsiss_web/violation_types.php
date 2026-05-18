@@ -169,14 +169,14 @@ renderPageHead('Violation Types');
 <body class="bg-surface text-on-surface flex min-h-screen">
     <?php renderSidebar('vtypes'); ?>
 
-    <main class="flex-1 ml-72 min-h-screen flex flex-col">
+    <main class="main-content flex-1 min-h-screen flex flex-col">
         <?php renderTopbar('Violation Types', 'Management'); ?>
 
-        <div class="p-8 max-w-7xl mx-auto w-full flex-1">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="p-4 md:p-8 max-w-7xl mx-auto w-full flex-1">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
                 <!-- ── LEFT: Add Form ── -->
-                <section class="lg:col-span-4 sticky top-24 space-y-6">
+                <section class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
                     <div class="bg-surface-container-lowest rounded-xl p-6 ring-1 ring-outline-variant/15">
                         <div class="flex items-center gap-2 mb-5">
                             <span class="material-symbols-outlined text-primary">add_circle</span>
@@ -187,9 +187,7 @@ renderPageHead('Violation Types');
                             <div
                                 class="mb-4 p-3 bg-error-container/40 rounded-lg text-on-error-container text-xs font-medium flex items-start gap-2">
                                 <span class="material-symbols-outlined text-sm mt-0.5">error</span>
-                                <span>
-                                    <?= htmlspecialchars($error) ?>
-                                </span>
+                                <span><?= htmlspecialchars($error) ?></span>
                             </div>
                         <?php endif; ?>
 
@@ -197,9 +195,7 @@ renderPageHead('Violation Types');
                             <div
                                 class="mb-4 p-3 bg-secondary-container/50 rounded-lg text-on-secondary-container text-xs font-medium flex items-center gap-2">
                                 <span class="material-symbols-outlined text-sm">check_circle</span>
-                                <span>
-                                    <?= htmlspecialchars($success) ?>
-                                </span>
+                                <span><?= htmlspecialchars($success) ?></span>
                             </div>
                         <?php endif; ?>
 
@@ -344,12 +340,10 @@ renderPageHead('Violation Types');
                                         <tr class="hover:bg-surface-container-low/50 transition-colors">
                                             <td class="px-6 py-4">
                                                 <p class="text-sm font-semibold text-on-surface">
-                                                    <?= htmlspecialchars($vt['name']) ?>
-                                                </p>
+                                                    <?= htmlspecialchars($vt['name']) ?></p>
                                             </td>
                                             <td class="px-6 py-4 text-xs text-on-surface-variant">
-                                                <?= htmlspecialchars($vt['category']) ?>
-                                            </td>
+                                                <?= htmlspecialchars($vt['category']) ?></td>
                                             <td class="px-6 py-4">
                                                 <span
                                                     class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase <?= severityBadge($vt['severity']) ?>">
@@ -478,6 +472,19 @@ renderPageHead('Violation Types');
         }
     </script>
 
+    <script>
+        function openSidebar() {
+            document.getElementById('sidebar').classList.remove('-translate-x-full');
+            document.getElementById('sidebarBackdrop').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebarBackdrop').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
+    </script>
 </body>
 
 </html>

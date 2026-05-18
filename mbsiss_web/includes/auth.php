@@ -14,22 +14,25 @@ session_start();
 define('DEFAULT_USERNAME', 'admin');
 define('DEFAULT_PASSWORD', 'admin123');  // plain-text; hash with password_hash() in production
 
-function isLoggedIn(): bool {
+function isLoggedIn(): bool
+{
     return isset($_SESSION['svms_user']);
 }
 
-function requireLogin(): void {
+function requireLogin(): void
+{
     if (!isLoggedIn()) {
         header('Location: index.php');
         exit;
     }
 }
 
-function attemptLogin(string $username, string $password): bool {
+function attemptLogin(string $username, string $password): bool
+{
     // Check against the hard-coded default
     if ($username === DEFAULT_USERNAME && $password === DEFAULT_PASSWORD) {
-        $_SESSION['svms_user']     = $username;
-        $_SESSION['svms_role']     = 'Admin';
+        $_SESSION['svms_user'] = $username;
+        $_SESSION['svms_role'] = 'Admin';
         $_SESSION['svms_fullname'] = 'School Administrator';
         return true;
     }
@@ -46,8 +49,8 @@ function attemptLogin(string $username, string $password): bool {
             // Support both plain-text (legacy) and hashed passwords
             $valid = ($password === $row['password']) || password_verify($password, $row['password']);
             if ($valid) {
-                $_SESSION['svms_user']     = $username;
-                $_SESSION['svms_role']     = $row['role']      ?? 'Staff';
+                $_SESSION['svms_user'] = $username;
+                $_SESSION['svms_role'] = $row['role'] ?? 'Staff';
                 $_SESSION['svms_fullname'] = $row['full_name'] ?? $username;
                 $stmt->close();
                 $conn->close();
@@ -60,7 +63,8 @@ function attemptLogin(string $username, string $password): bool {
     return false;
 }
 
-function logout(): void {
+function logout(): void
+{
     session_unset();
     session_destroy();
     header('Location: index.php');

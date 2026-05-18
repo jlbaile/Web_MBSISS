@@ -238,9 +238,25 @@ $labelClass = "block text-[10px] uppercase tracking-widest text-on-surface-varia
 renderPageHead('Student Profile');
 ?>
 
+<script>
+    function openSidebar() {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeSidebar();
+    });
+</script>
+
 <body class="bg-surface text-on-surface flex min-h-screen">
     <?php renderSidebar('students'); ?>
-    <main class="ml-72 flex-1 min-h-screen flex flex-col">
+    <main class="main-content flex-1 min-h-screen flex flex-col">
         <?php renderTopbar('Academic Curator', 'Student Profile'); ?>
         <div class="p-8 max-w-7xl mx-auto w-full space-y-8 flex-1">
 
@@ -356,27 +372,32 @@ renderPageHead('Student Profile');
                                         class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-0.5">Full
                                         Name</label>
                                     <p class="text-base font-medium text-on-surface">
-                                        <?= htmlspecialchars($student['student_name']) ?></p>
+                                        <?= htmlspecialchars($student['student_name']) ?>
+                                    </p>
                                 </div>
                                 <div>
                                     <label
                                         class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-0.5">Contact</label>
                                     <p class="text-sm font-medium text-on-surface">
-                                        <?= htmlspecialchars($student['contact_number'] ?: '—') ?></p>
+                                        <?= htmlspecialchars($student['contact_number'] ?: '—') ?>
+                                    </p>
                                 </div>
                                 <div>
                                     <label
                                         class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-0.5">Address</label>
                                     <p class="text-sm font-medium text-on-surface">
-                                        <?= htmlspecialchars($student['address'] ?: '—') ?></p>
+                                        <?= htmlspecialchars($student['address'] ?: '—') ?>
+                                    </p>
                                 </div>
                                 <div class="col-span-2">
                                     <label
                                         class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block mb-0.5">Course</label>
                                     <p class="text-sm font-medium text-on-surface">
-                                        <?= htmlspecialchars($student['course'] ?: '—') ?></p>
+                                        <?= htmlspecialchars($student['course'] ?: '—') ?>
+                                    </p>
                                     <p class="text-xs text-on-surface-variant">
-                                        <?= htmlspecialchars($student['college'] ?: '') ?></p>
+                                        <?= htmlspecialchars($student['college'] ?: '') ?>
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -393,19 +414,22 @@ renderPageHead('Student Profile');
                             <p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter mb-1">Contact
                                 Person</p>
                             <p class="text-sm font-semibold text-primary">
-                                <?= htmlspecialchars($student['emergency_contact'] ?: '—') ?></p>
+                                <?= htmlspecialchars($student['emergency_contact'] ?: '—') ?>
+                            </p>
                         </div>
                         <div>
                             <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter mb-1">Phone
                             </p>
                             <p class="text-sm text-on-surface">
-                                <?= htmlspecialchars($student['emergency_contact_number'] ?: '—') ?></p>
+                                <?= htmlspecialchars($student['emergency_contact_number'] ?: '—') ?>
+                            </p>
                         </div>
                         <div>
                             <p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter mb-1">Address
                             </p>
                             <p class="text-xs text-on-surface leading-relaxed">
-                                <?= htmlspecialchars($student['emergency_address'] ?: '—') ?></p>
+                                <?= htmlspecialchars($student['emergency_address'] ?: '—') ?>
+                            </p>
                         </div>
                     </section>
                 </div>
@@ -476,11 +500,14 @@ renderPageHead('Student Profile');
                                     <?php foreach ($history as $h): ?>
                                         <tr class="hover:bg-surface-container-low transition-colors">
                                             <td class="px-6 py-4 text-sm text-on-surface font-medium">
-                                                <?= date('M d, Y', strtotime($h['recorded_at'])) ?></td>
+                                                <?= date('M d, Y', strtotime($h['recorded_at'])) ?>
+                                            </td>
                                             <td class="px-6 py-4 text-sm text-on-surface">
-                                                <?= htmlspecialchars($h['violation_name']) ?></td>
+                                                <?= htmlspecialchars($h['violation_name']) ?>
+                                            </td>
                                             <td class="px-6 py-4 text-xs text-on-surface-variant">
-                                                <?= htmlspecialchars($h['category']) ?></td>
+                                                <?= htmlspecialchars($h['category']) ?>
+                                            </td>
                                             <td class="px-6 py-4">
                                                 <span
                                                     class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase <?= severityBadge($h['severity']) ?>">
@@ -488,7 +515,8 @@ renderPageHead('Student Profile');
                                                 </span>
                                             </td>
                                             <td class="px-6 py-4 text-xs text-on-surface-variant italic">
-                                                <?= htmlspecialchars($h['notes'] ?: '—') ?></td>
+                                                <?= htmlspecialchars($h['notes'] ?: '—') ?>
+                                            </td>
                                         </tr>
                                     <?php endforeach; ?>
                                 <?php endif; ?>
@@ -625,7 +653,8 @@ renderPageHead('Student Profile');
                     <div>
                         <h3 class="text-lg font-bold text-primary font-headline">Edit Student Record</h3>
                         <p class="text-xs text-on-surface-variant mt-0.5">ID:
-                            <strong><?= htmlspecialchars($student['student_id']) ?></strong> — cannot be changed</p>
+                            <strong><?= htmlspecialchars($student['student_id']) ?></strong> — cannot be changed
+                        </p>
                     </div>
                     <button onclick="closeEditModal()"
                         class="text-on-surface-variant hover:text-on-surface transition-colors">

@@ -1,9 +1,14 @@
 <?php
 /**
- * Layout Helpers
+ * Layout Helpers — Responsive
  * renderSidebar($activePage) — renders the left navigation.
  * renderTopbar($title)       — renders the sticky top bar.
  * renderFooter()             — renders the page footer.
+ *
+ * Breakpoints:
+ *   mobile  (<768px)  — sidebar hidden, slides in via hamburger
+ *   tablet  (md)      — sidebar collapses to icon-only (w-16)
+ *   desktop (lg+)     — full sidebar (w-64)
  */
 
 function renderSidebar(string $activePage = 'dashboard'): void
@@ -17,40 +22,69 @@ function renderSidebar(string $activePage = 'dashboard'): void
         'users' => ['icon' => 'manage_accounts', 'label' => 'User Management', 'href' => 'users.php'],
     ];
     ?>
-    <aside class="fixed left-0 top-0 h-screen w-72 bg-slate-50/50 backdrop-blur-2xl
-                  flex flex-col p-4 border-r border-slate-200/10 z-50">
+
+    <!-- ── Mobile overlay backdrop ── -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden" onclick="closeSidebar()">
+    </div>
+
+    <!-- ── Sidebar ── -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-screen z-50 flex flex-col
+                  bg-white border-r border-slate-200/60 shadow-xl
+                  transition-all duration-300 ease-in-out
+                  w-64
+                  -translate-x-full
+                  md:translate-x-0 md:w-16
+                  lg:w-64 lg:translate-x-0
+                  overflow-hidden">
 
         <!-- Brand -->
-        <div class="flex items-center gap-3 px-4 py-6 mb-6">
-            <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
-                <span class="material-symbols-outlined text-white">school</span>
+        <div class="flex items-center gap-3 px-4 py-5 mb-4 flex-shrink-0 min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-white text-xl">school</span>
             </div>
-            <div>
-                <h1 class="text-xl font-black text-blue-900 tracking-tight leading-none">SVMS</h1>
-                <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold">Admin Portal</p>
+            <div class="sidebar-label overflow-hidden transition-all duration-300">
+                <h1 class="text-lg font-black text-blue-900 tracking-tight leading-none whitespace-nowrap">SVMS</h1>
+                <p class="text-[9px] uppercase tracking-widest text-on-surface-variant font-semibold whitespace-nowrap">
+                    Admin Portal</p>
             </div>
         </div>
 
         <!-- Navigation links -->
-        <nav class="flex-1 space-y-1">
+        <nav class="flex-1 space-y-1 px-2 overflow-y-auto overflow-x-hidden">
             <?php foreach ($nav as $key => $item): ?>
                 <?php $isActive = ($activePage === $key); ?>
-                <a href="<?= $item['href'] ?>" class="flex items-center gap-3 py-3 px-4 mb-1 rounded-lg text-sm font-medium transition-all duration-200
+                <a href="<?= $item['href'] ?>" title="<?= $item['label'] ?>" class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium
+                          transition-all duration-200 group relative
                           <?= $isActive
-                              ? 'bg-blue-100/50 text-blue-900 font-bold translate-x-1'
-                              : 'text-slate-600 hover:bg-slate-200/50' ?>">
-                    <span class="material-symbols-outlined"><?= $item['icon'] ?></span>
-                    <span><?= $item['label'] ?></span>
+                              ? 'bg-primary text-white shadow-sm'
+                              : 'text-slate-600 hover:bg-slate-100 hover:text-blue-900' ?>">
+                    <span class="material-symbols-outlined text-xl flex-shrink-0"><?= $item['icon'] ?></span>
+                    <span class="sidebar-label whitespace-nowrap overflow-hidden transition-all duration-300">
+                        <?= $item['label'] ?>
+                    </span>
+                    <!-- Tooltip for tablet icon-only mode -->
+                    <span class="sidebar-tooltip absolute left-full ml-3 px-2 py-1 bg-slate-800 text-white text-xs
+                                 rounded-md whitespace-nowrap opacity-0 pointer-events-none
+                                 group-hover:opacity-100 transition-opacity duration-150 z-50
+                                 hidden md:block lg:hidden">
+                        <?= $item['label'] ?>
+                    </span>
                 </a>
             <?php endforeach; ?>
         </nav>
 
-        <!-- Bottom links -->
-        <div class="pt-4 border-t border-slate-200/20 space-y-1">
-            <a href="?logout=1"
-                class="flex items-center gap-3 py-3 px-4 text-slate-600 hover:bg-slate-200/50 rounded-lg text-sm font-medium transition-all">
-                <span class="material-symbols-outlined">logout</span>
-                <span>Logout</span>
+        <!-- Bottom: Logout -->
+        <div class="px-2 py-4 border-t border-slate-100 flex-shrink-0">
+            <a href="?logout=1" title="Logout" class="flex items-center gap-3 py-2.5 px-3 text-slate-600 hover:bg-slate-100
+                      hover:text-blue-900 rounded-lg text-sm font-medium transition-all group relative">
+                <span class="material-symbols-outlined text-xl flex-shrink-0">logout</span>
+                <span class="sidebar-label whitespace-nowrap overflow-hidden transition-all duration-300">Logout</span>
+                <span class="sidebar-tooltip absolute left-full ml-3 px-2 py-1 bg-slate-800 text-white text-xs
+                             rounded-md whitespace-nowrap opacity-0 pointer-events-none
+                             group-hover:opacity-100 transition-opacity duration-150 z-50
+                             hidden md:block lg:hidden">
+                    Logout
+                </span>
             </a>
         </div>
     </aside>
@@ -63,33 +97,57 @@ function renderTopbar(string $title = 'Academic Curator', string $subtitle = '')
     $role = $_SESSION['svms_role'] ?? 'Admin';
     $initials = implode('', array_map(fn($w) => strtoupper($w[0]), array_slice(explode(' ', $fullname), 0, 2)));
     ?>
-    <header class="bg-white/80 backdrop-blur-xl sticky top-0 z-40
-                   flex justify-between items-center w-full px-8 py-3 border-b border-slate-200/10">
-        <div class="flex items-center gap-3">
-            <h2 class="text-lg font-bold tracking-tight text-blue-900 font-headline"><?= htmlspecialchars($title) ?></h2>
-            <?php if ($subtitle): ?>
-                <div class="h-4 w-px bg-slate-200"></div>
-                <span
-                    class="text-[10px] uppercase tracking-widest text-slate-500 font-medium"><?= htmlspecialchars($subtitle) ?></span>
-            <?php endif; ?>
-        </div>
-        <div class="flex items-center gap-4">
+    <header class="bg-white/90 backdrop-blur-xl sticky top-0 z-30
+                   flex justify-between items-center w-full px-4 md:px-6 py-3
+                   border-b border-slate-200/60 shadow-sm">
 
-            <!-- ── Global Search ── -->
-            <form method="GET" action="search.php" class="relative">
+        <!-- Left: Hamburger (mobile) + Title -->
+        <div class="flex items-center gap-3 min-w-0">
+            <!-- Hamburger — mobile only -->
+            <button onclick="openSidebar()" class="lg:hidden flex-shrink-0 p-1.5 rounded-lg text-slate-500
+                           hover:bg-slate-100 transition-colors" aria-label="Open menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+
+            <div class="flex items-center gap-2 min-w-0">
+                <h2 class="text-base font-bold tracking-tight text-blue-900 font-headline truncate">
+                    <?= htmlspecialchars($title) ?>
+                </h2>
+                <?php if ($subtitle): ?>
+                    <div class="h-4 w-px bg-slate-200 flex-shrink-0 hidden sm:block"></div>
+                    <span
+                        class="text-[10px] uppercase tracking-widest text-slate-500 font-medium hidden sm:block whitespace-nowrap">
+                        <?= htmlspecialchars($subtitle) ?>
+                    </span>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <!-- Right: Search + User -->
+        <div class="flex items-center gap-2 md:gap-4 flex-shrink-0">
+
+            <!-- Search — hidden on mobile, shown sm+ -->
+            <form method="GET" action="search.php" class="relative hidden sm:block">
                 <span
                     class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
-                <input type="text" name="q" placeholder="Search records..." class="bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-1.5 text-sm w-56
-                           focus:ring-2 focus:ring-primary/20 outline-none transition-all">
+                <input type="text" name="q" placeholder="Search records..." class="bg-slate-100 border-none rounded-lg pl-9 pr-4 py-1.5 text-sm
+                              w-36 md:w-48 lg:w-56
+                              focus:ring-2 focus:ring-primary/20 outline-none transition-all">
             </form>
 
-            <div class="flex items-center gap-3">
-                <div class="text-right">
+            <!-- Mobile search icon -->
+            <a href="search.php" class="sm:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors">
+                <span class="material-symbols-outlined">search</span>
+            </a>
+
+            <!-- User info -->
+            <div class="flex items-center gap-2">
+                <div class="text-right hidden md:block">
                     <p class="text-xs font-bold text-blue-900 leading-tight"><?= htmlspecialchars($fullname) ?></p>
                     <p class="text-[10px] text-slate-500 uppercase tracking-wider"><?= htmlspecialchars($role) ?></p>
                 </div>
-                <div
-                    class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center text-white text-xs font-bold">
+                <div class="w-8 h-8 md:w-9 md:h-9 rounded-full bg-primary flex items-center
+                            justify-center text-white text-xs font-bold flex-shrink-0">
                     <?= htmlspecialchars($initials) ?>
                 </div>
             </div>
@@ -100,9 +158,9 @@ function renderTopbar(string $title = 'Academic Curator', string $subtitle = '')
 
 function renderFooter(): void
 { ?>
-    <footer class="w-full py-6 mt-auto border-t border-slate-100/10">
-        <div class="max-w-7xl mx-auto px-8 flex justify-center items-center">
-            <p class="text-[10px] uppercase tracking-widest font-medium text-slate-400">
+    <footer class="w-full py-5 mt-auto border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 flex justify-center items-center">
+            <p class="text-[10px] uppercase tracking-widest font-medium text-slate-400 text-center">
                 © <?= date('Y') ?> Camarines Norte State College — Student Violation Monitoring System v1.0.2
             </p>
         </div>
@@ -207,6 +265,33 @@ function renderPageHead(string $title = 'SVMS'): void
             .material-symbols-outlined {
                 font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
                 vertical-align: middle;
+            }
+
+            /* Sidebar label: hide on tablet (icon-only), show on mobile drawer + desktop */
+            @media (min-width: 768px) and (max-width: 1023px) {
+                .sidebar-label {
+                    width: 0;
+                    opacity: 0;
+                    overflow: hidden;
+                }
+            }
+
+            /* Main content left offset per breakpoint */
+            .main-content {
+                margin-left: 0;
+                transition: margin-left 0.3s ease;
+            }
+
+            @media (min-width: 768px) {
+                .main-content {
+                    margin-left: 4rem;
+                }
+            }
+
+            @media (min-width: 1024px) {
+                .main-content {
+                    margin-left: 16rem;
+                }
             }
         </style>
     </head>

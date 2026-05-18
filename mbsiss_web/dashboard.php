@@ -114,10 +114,30 @@ function severityBadge(string $severity): string
 renderPageHead('Dashboard');
 ?>
 
+<script>
+    function openSidebar() {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeSidebar();
+    });
+</script>
+
+
+
 <body class="bg-surface text-on-surface flex min-h-screen">
     <?php renderSidebar('dashboard'); ?>
 
-    <main class="flex-1 ml-72 min-h-screen flex flex-col">
+
+
+    <main class="main-content flex-1 min-h-screen flex flex-col">
         <?php renderTopbar('Academic Curator', 'Dashboard'); ?>
 
         <section class="p-8 flex-1 space-y-10">
@@ -282,12 +302,15 @@ renderPageHead('Dashboard');
                                     <tr class="hover:bg-surface-container-low transition-colors">
                                         <td class="px-6 py-4">
                                             <p class="text-sm font-semibold text-on-surface">
-                                                <?= htmlspecialchars($v['student_name'] ?? 'Unknown') ?></p>
+                                                <?= htmlspecialchars($v['student_name'] ?? 'Unknown') ?>
+                                            </p>
                                             <p class="text-[10px] text-on-surface-variant">
-                                                <?= htmlspecialchars($v['student_id']) ?></p>
+                                                <?= htmlspecialchars($v['student_id']) ?>
+                                            </p>
                                         </td>
                                         <td class="px-6 py-4 text-sm text-on-surface-variant">
-                                            <?= htmlspecialchars($v['violation_name'] ?? '—') ?></td>
+                                            <?= htmlspecialchars($v['violation_name'] ?? '—') ?>
+                                        </td>
                                         <td class="px-6 py-4">
                                             <span
                                                 class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase <?= severityBadge($v['severity'] ?? '') ?>">

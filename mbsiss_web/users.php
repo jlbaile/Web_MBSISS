@@ -80,13 +80,13 @@ renderPageHead('User Management');
 
 <body class="bg-surface text-on-surface flex min-h-screen">
     <?php renderSidebar('users'); ?>
-    <main class="flex-1 ml-72 min-h-screen flex flex-col">
+    <main class="main-content flex-1 min-h-screen flex flex-col">
         <?php renderTopbar('User Management'); ?>
-        <div class="p-8 max-w-7xl mx-auto w-full flex-1">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="p-4 md:p-8 max-w-7xl mx-auto w-full flex-1">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
                 <!-- ── Left: Add User Form ── -->
-                <section class="lg:col-span-4 sticky top-24 space-y-6">
+                <section class="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
                     <div class="bg-surface-container-lowest rounded-xl p-6 ring-1 ring-outline-variant/15">
                         <div class="flex items-center gap-2 mb-5">
                             <span class="material-symbols-outlined text-primary">person_add</span>
@@ -396,6 +396,19 @@ renderPageHead('User Management');
                 box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         });
+    </script>
+    <script>
+        function openSidebar() {
+            document.getElementById('sidebar').classList.remove('-translate-x-full');
+            document.getElementById('sidebarBackdrop').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebarBackdrop').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
     </script>
 
 </body>

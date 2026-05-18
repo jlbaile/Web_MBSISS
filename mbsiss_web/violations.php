@@ -218,11 +218,27 @@ $labelClass = "block text-[10px] uppercase tracking-widest text-on-surface-varia
 renderPageHead('Violation Records');
 ?>
 
+<script>
+    function openSidebar() {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeSidebar();
+    });
+</script>
+
 <body class="bg-background text-on-surface flex min-h-screen">
 
     <?php renderSidebar('violations'); ?>
 
-    <main class="flex-1 ml-72 min-h-screen flex flex-col">
+    <main class="main-content flex-1 min-h-screen flex flex-col">
         <?php renderTopbar('Academic Curator', 'Violation Records'); ?>
 
         <div class="p-8 max-w-7xl mx-auto w-full space-y-8 flex-1">
@@ -331,18 +347,23 @@ renderPageHead('Violation Records');
                                 <?php foreach ($violations as $v): ?>
                                     <tr class="hover:bg-surface-container-low/50 transition-colors">
                                         <td class="px-6 py-4 text-sm font-medium text-primary">
-                                            <?= htmlspecialchars($v['student_id']) ?></td>
+                                            <?= htmlspecialchars($v['student_id']) ?>
+                                        </td>
                                         <td class="px-6 py-4">
                                             <p class="text-sm font-semibold text-on-surface">
-                                                <?= htmlspecialchars($v['student_name'] ?? '—') ?></p>
+                                                <?= htmlspecialchars($v['student_name'] ?? '—') ?>
+                                            </p>
                                             <p class="text-[10px] text-on-surface-variant">
-                                                <?= htmlspecialchars($v['course'] ?? '') ?></p>
+                                                <?= htmlspecialchars($v['course'] ?? '') ?>
+                                            </p>
                                         </td>
                                         <td class="px-6 py-4">
                                             <p class="text-sm text-on-surface">
-                                                <?= htmlspecialchars($v['violation_name'] ?? '—') ?></p>
+                                                <?= htmlspecialchars($v['violation_name'] ?? '—') ?>
+                                            </p>
                                             <p class="text-[10px] text-on-surface-variant">
-                                                <?= htmlspecialchars($v['category'] ?? '') ?></p>
+                                                <?= htmlspecialchars($v['category'] ?? '') ?>
+                                            </p>
                                         </td>
                                         <td class="px-6 py-4">
                                             <span

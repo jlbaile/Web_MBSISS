@@ -106,9 +106,25 @@ function severityBadge(string $s): string
 renderPageHead('Reports');
 ?>
 
+<script>
+    function openSidebar() {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeSidebar();
+    });
+</script>
+
 <body class="bg-background text-on-surface flex min-h-screen">
     <?php renderSidebar('reports'); ?>
-    <main class="ml-72 flex-1 min-h-screen flex flex-col">
+    <main class="main-content flex-1 min-h-screen flex flex-col">
         <?php renderTopbar('Academic Curator', 'Reports'); ?>
         <div class="p-8 max-w-7xl mx-auto w-full space-y-8 flex-1">
 
@@ -206,7 +222,8 @@ renderPageHead('Reports');
                     <div class="bg-surface-container-lowest p-5 rounded-xl ring-1 ring-outline-variant/15 text-center">
                         <p class="text-3xl font-extrabold font-headline <?= $k['color'] ?>"><?= $k['value'] ?></p>
                         <p class="text-xs font-semibold text-on-surface-variant uppercase tracking-widest mt-1">
-                            <?= $k['label'] ?></p>
+                            <?= $k['label'] ?>
+                        </p>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -221,7 +238,8 @@ renderPageHead('Reports');
                             ?>
                             <div class="flex items-center gap-3">
                                 <p class="text-xs font-semibold text-on-surface w-48 flex-shrink-0">
-                                    <?= htmlspecialchars($cb['category']) ?></p>
+                                    <?= htmlspecialchars($cb['category']) ?>
+                                </p>
                                 <div class="flex-1 h-2 bg-surface-container-high rounded-full overflow-hidden">
                                     <div class="h-full bg-primary rounded-full" style="width:<?= $pct ?>%"></div>
                                 </div>
@@ -276,12 +294,15 @@ renderPageHead('Reports');
                                             #<?= str_pad($d['id'], 4, '0', STR_PAD_LEFT) ?></td>
                                         <td class="px-6 py-4">
                                             <p class="text-sm font-medium text-on-surface">
-                                                <?= htmlspecialchars($d['student_name'] ?? '—') ?></p>
+                                                <?= htmlspecialchars($d['student_name'] ?? '—') ?>
+                                            </p>
                                             <p class="text-[10px] text-on-surface-variant">
-                                                <?= htmlspecialchars($d['student_id']) ?></p>
+                                                <?= htmlspecialchars($d['student_id']) ?>
+                                            </p>
                                         </td>
                                         <td class="px-6 py-4 text-sm text-on-surface">
-                                            <?= htmlspecialchars($d['violation_name'] ?? '—') ?></td>
+                                            <?= htmlspecialchars($d['violation_name'] ?? '—') ?>
+                                        </td>
                                         <td class="px-6 py-4">
                                             <span
                                                 class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase <?= severityBadge($d['severity'] ?? '') ?>">
@@ -289,9 +310,11 @@ renderPageHead('Reports');
                                             </span>
                                         </td>
                                         <td class="px-6 py-4 text-sm text-on-surface-variant">
-                                            <?= date('M d, Y', strtotime($d['recorded_at'])) ?></td>
+                                            <?= date('M d, Y', strtotime($d['recorded_at'])) ?>
+                                        </td>
                                         <td class="px-6 py-4 text-xs text-on-surface-variant italic">
-                                            <?= htmlspecialchars($d['notes'] ?: '—') ?></td>
+                                            <?= htmlspecialchars($d['notes'] ?: '—') ?>
+                                        </td>
                                     </tr>
                                 <?php endforeach; ?>
                             <?php endif; ?>

@@ -84,10 +84,26 @@ function highlight(string $text, string $q): string
 renderPageHead('Search Results');
 ?>
 
+<script>
+    function openSidebar() {
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+        document.getElementById('sidebarBackdrop').classList.add('hidden');
+        document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeSidebar();
+    });
+</script>
+
 <body class="bg-surface text-on-surface flex min-h-screen">
     <?php renderSidebar(''); ?>
 
-    <main class="flex-1 ml-72 min-h-screen flex flex-col">
+    <main class="main-content flex-1 min-h-screen flex flex-col">
         <?php renderTopbar('Global Search', 'Results'); ?>
 
         <div class="p-8 max-w-7xl mx-auto w-full space-y-10 flex-1">
